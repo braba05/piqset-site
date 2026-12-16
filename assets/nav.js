@@ -71,3 +71,11 @@
     if(el)glide(el.getBoundingClientRect().top+scrollY-offset(el));else if(!location.hash)glide(0);
   });
 })();
+
+/* prices: format numbers by page language (SR 1.170, EN 1,170) */
+(function(){
+  function fmt(){var sr=(document.documentElement.lang||"").indexOf("sr")===0,loc=sr?"sr-RS":"en-US";
+    [].forEach.call(document.querySelectorAll(".pnum[data-n]"),function(n){var t=Number(n.getAttribute("data-n")).toLocaleString(loc);if(n.textContent!==t)n.textContent=t})}
+  fmt();document.addEventListener("DOMContentLoaded",fmt);
+  new MutationObserver(fmt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
