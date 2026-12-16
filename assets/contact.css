@@ -1,0 +1,20 @@
+dialog.cf{border:0;padding:0;border-radius:20px;width:min(520px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:#fff;color:#10253F;box-shadow:0 30px 80px rgba(7,18,34,.45)}
+dialog.cf::backdrop{background:rgba(7,18,34,.6)}
+.cf form{padding:28px 28px 24px;display:grid;gap:14px}
+.cf h2{font:800 26px/1.1 Syne,system-ui,sans-serif;letter-spacing:-.02em;margin:0;color:#10253F}
+.cf .cfp{margin:0;color:#10253F;font-size:15px;line-height:1.5}
+.cf label{display:grid;gap:6px;font-weight:700;font-size:13px;color:#10253F}
+.cf input,.cf textarea{font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#10253F;border:1.5px solid #D3DBE6;border-radius:12px;padding:11px 13px;background:#fff;width:100%;box-sizing:border-box}
+.cf textarea{min-height:120px;resize:vertical}
+.cf input:focus,.cf textarea:focus{outline:2px solid #FF9E9E;outline-offset:1px;border-color:#10253F}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf .row{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.cf button{font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;height:40px;padding:0 22px;border-radius:999px;cursor:pointer;border:2px solid #10253F;background:#fff;color:#10253F}
+.cf button.go{background:#FF9E9E;border-color:#FF9E9E}
+.cf button.go:hover{background:#ff8c8c;border-color:#ff8c8c}
+.cf button[disabled]{opacity:.6;cursor:default}
+.cf .msg{min-height:20px;margin:0;font-size:14px;font-weight:700}
+.cf .msg.err{color:#B00020}.cf .msg.ok{color:#0B6B33}
+.cf .done{padding:34px 28px;text-align:center;display:grid;gap:14px}
+.cf .done h2{font-size:24px}
+.cf [hidden]{display:none!important}

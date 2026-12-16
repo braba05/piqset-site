@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var d=document.documentElement;d.classList.add("pq-wait");setTimeout(function(){d.classList.remove("pq-wait")},1500)})()</script><style>html.pq-wait body{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piqSET — software that fixes everyday problems</title>
+<meta name="description" content="piqset is a family of practical apps built by experienced IT consultants. Invoices, bookings, software portfolios, onboarding and tasks, made simple.">
+<meta property="og:title" content="piqset">
+<meta property="og:description" content="Practical apps from experienced IT consultants.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="piqset">
+<meta property="og:url" content="https://piqset.com/">
+<meta property="og:image" content="https://piqset.com/assets/og-piqset.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://piqset.com/assets/og-piqset.png">
+<link rel="canonical" href="https://piqset.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"piqset","legalName":"PlastikIQ d.o.o.","url":"https://piqset.com/","logo":"https://piqset.com/assets/piqset-logo-light.svg","email":"info@piqset.com","telephone":"+381693020542","address":{"@type":"PostalAddress","streetAddress":"Bagdalski venac 12","postalCode":"37000","addressLocality":"Kruševac","addressCountry":"RS"}}</script>
+<meta name="theme-color" content="#10253F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Syne;font-weight:800;font-display:swap;src:url(assets/fonts/syne-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Syne;font-weight:800;font-display:swap;src:url(assets/fonts/syne-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Syne;font-weight:700;font-display:swap;src:url(assets/fonts/syne-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Syne;font-weight:700;font-display:swap;src:url(assets/fonts/syne-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--navy:#10253F;--navy2:#183457;--red:#C00000;--coral:#FF6B6B;--yellow:#FFD400;--cyan:#00B7FF;--ink:#10253F;--mute:#10253F;--line:#E3E8EF;--bg:#FFFFFF;--soft:#F5F7FA;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+/* header */
+header{position:relative;z-index:20;background:var(--navy);border-bottom:1px solid #1F3C61}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#FF6B6B,#FFD400,#00B7FF 60%,transparent)}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 24px}
+.logo{display:flex;align-items:center;gap:16px;text-decoration:none}
+.logo img{height:46px;width:auto;transition:transform .3s cubic-bezier(.4,1.6,.5,1)}
+.logo:hover img{transform:rotate(-3deg) scale(1.04)}
+.logo small{font:700 10px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6F8FB8;border-left:1px solid #2B4B73;padding-left:16px;white-space:nowrap}
+nav{display:flex;gap:6px;align-items:center}
+nav a.h{position:relative;color:#C9D6E6;text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:12px;transition:color .2s,background .2s;display:flex;align-items:baseline;gap:7px}
+nav a.h em{font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;color:#7F9CC4;letter-spacing:.08em;transition:color .2s}
+nav a.h:hover,nav a.h.on{color:#fff;background:rgba(255,255,255,.06)}
+nav a.h:hover em,nav a.h.on em{color:#FF6B6B}
+nav a.h::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,#FF6B6B,#FFD400,#00B7FF);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+nav a.h:hover::after,nav a.h.on::after{transform:scaleX(1)}
+.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;width:76px;height:34px;margin:0 8px 0 10px;padding:3px;border:1px solid rgba(143,170,205,.3);background:rgba(7,18,34,.55);border-radius:999px;color:#8FA6C4;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
+.lang span{position:relative;z-index:1;display:grid;place-items:center;transition:color .25s}
+.lang i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#fff;transition:transform .3s cubic-bezier(.5,.1,.2,1)}
+.lang[data-l=sr] i{transform:translateX(100%)}
+.lang[data-l=en] span:first-of-type,.lang[data-l=sr] span:last-of-type{color:#10253F}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#FF6B6B;color:#10253F;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px 10px 18px;border-radius:14px;box-shadow:0 0 0 0 rgba(255,107,107,.5);transition:box-shadow .3s,transform .2s}
+.cta svg{width:14px;height:14px;transition:transform .25s}
+.cta:hover{box-shadow:0 0 28px 2px rgba(255,107,107,.45);transform:translateY(-1px)}
+.cta:hover svg{transform:translateX(3px)}
+/* hero */
+.hero{background:#fff;color:var(--navy);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-top:84px;padding-bottom:96px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#10253F;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(28px,4vw,54px);overflow-wrap:break-word;color:var(--navy)}
+.hero p.lead{font-size:20px;color:var(--mute);max-width:34em;margin:24px 0 34px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--coral);color:var(--navy)}
+.btn.g{border:2px solid var(--navy);color:var(--navy)}
+.btn.g:hover{background:var(--navy);color:#fff}
+.hero .mark{width:min(124%,700px);height:auto;justify-self:center;margin-right:-8%;filter:drop-shadow(0 24px 30px rgba(16,37,63,.18))}
+/* sections */
+section{padding:92px 0}
+section.alt{background:var(--soft)}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#10253F;font-weight:700;margin-bottom:14px}
+h2{font-size:clamp(24px,4vw,44px);overflow-wrap:break-word;margin-bottom:18px;color:var(--navy)}
+.sub{color:var(--mute);max-width:40em;font-size:19px;margin:0 0 48px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
+.alt .card{border-color:transparent;box-shadow:0 1px 2px rgba(16,37,63,.06)}
+.card h3{font-size:clamp(17px,1.5vw,19px);white-space:nowrap;color:var(--navy);margin:14px 0 10px}
+.card p{margin:0;flex:1;color:var(--mute);font-size:16px}
+.num{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:700 24px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#fff}
+.n1{background:var(--navy)}.n2{background:var(--red)}.n3{background:#0A9BE0;color:#fff}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;grid-auto-rows:1fr}
+.app{--ac:#10253F;--ac2:#10253F;position:relative;display:flex;flex-direction:column;gap:14px;background:#fff;border:2.5px solid #10253F;border-radius:22px;padding:26px 26px 24px;transition:border-color .18s,transform .18s;overflow:hidden;isolation:isolate}
+.app::before{content:"";position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;background:radial-gradient(var(--ac) 22%,transparent 24%) 0 0/11px 11px;opacity:.55;z-index:-1;-webkit-mask-image:radial-gradient(circle at 70% 30%,#000 30%,transparent 72%);mask-image:radial-gradient(circle at 70% 30%,#000 30%,transparent 72%)}
+.app::after{content:attr(data-n);position:absolute;right:20px;top:16px;font:800 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:#10253F;opacity:.55}
+.app:hover{transform:translateY(-4px);border-color:var(--ac2)}
+.app .top{display:flex;align-items:center;gap:14px;min-width:0}
+.app img{width:62px;height:62px;flex:none;border-radius:18px;border:2.5px solid #10253F;background:#fff;transform:rotate(-5deg);transition:transform .25s cubic-bezier(.4,1.6,.5,1)}
+.app:hover img{transform:rotate(3deg) scale(1.06)}
+.app h3{font-size:clamp(19px,1.75vw,23px);color:var(--navy);letter-spacing:-.02em;white-space:nowrap;min-width:0}
+.app h3 b{font-weight:800;color:var(--ac2)}
+.app.bill{--ac:#2457A6;--ac2:#2457A6}.app.book{--ac:#FFD400;--ac2:#FFD400}.app.match{--ac:#00B7FF;--ac2:#00B7FF}.app.start{--ac:#1DBF73;--ac2:#1DBF73}.app.done{--ac:#7B3FE4;--ac2:#7B3FE4}.app.bite{--ac:#D81B6A;--ac2:#D81B6A}.apps{grid-auto-rows:auto}.app.more{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;flex-wrap:wrap}.app.more p{flex:1 1 260px}.app.more .btn{flex:none}
+.app .cover{position:absolute;inset:0;z-index:2;border-radius:inherit}.app .go{margin-top:auto;font:800 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ac2)}.app .go::after{content:" →";transition:margin .2s}.app:hover .go::after{margin-left:6px}
+.app .tag{align-self:flex-start;transform:rotate(-2deg);border:2px solid #10253F;background:#fff;color:#10253F;border-radius:8px;padding:4px 10px;box-shadow:2px 2px 0 #10253F;font-size:11.5px}
+.app .tag.live{background:#1DBF73;color:#10253F}.app .tag.pilot{background:#FFD400;color:#10253F}.app .tag.proto{background:#FF6B6B;color:#10253F}
+.app p{margin:0;color:var(--mute);font-size:16px;flex:1}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#E9EEF5;color:var(--navy)}
+.tag.live{background:#DDF6E7;color:#0B6B33}
+.tag.pilot{background:#E1F3FF;color:#06598A}
+.tag.proto{background:#FFF3C2;color:#7A5B00}
+.app.more{background:#10253F;border-color:#10253F;--ac:#FF6B6B;justify-content:center;align-items:flex-start;color:#fff}.app.more::after{content:""}.app.more h3{color:#fff}.app.more p{color:#C9D5E4}
+.app.more:hover{box-shadow:none;transform:none}
+/* about */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.list li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.list i{width:28px;height:28px;border-radius:8px;background:var(--navy);position:relative;margin-top:2px}
+.list i:after{content:"";position:absolute;left:9px;top:6px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.list b{color:var(--navy);display:block}
+.list span{color:var(--mute);font-size:16px}
+.quote{background:var(--navy);color:#fff;border-radius:var(--r);padding:38px}
+.quote h3{font-size:28px;margin-bottom:14px}
+.quote p{color:#C9D5E4;margin:0 0 12px}
+/* contact */
+.contact{background:#fff;color:var(--navy);text-align:center;border-top:1px solid var(--line)}
+.contact h2{color:var(--navy)}
+.contact p{color:var(--mute);max-width:34em;margin:0 auto 32px;font-size:19px}
+footer{position:relative;background:#071222;color:#8FA2BC;font-size:14.5px;overflow:hidden;border-top:1px solid #16304F}
+footer::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(143,170,205,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,170,205,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 80% 100%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 80% 100%,#000 0,transparent 70%)}
+footer::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent 5%,#FF6B6B,#FFD400,#00B7FF,transparent 95%);opacity:.85}
+.ghost{position:absolute;right:-70px;bottom:-90px;width:380px;height:auto;opacity:.07;pointer-events:none;transform:rotate(-8deg)}
+.fcols{position:relative;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;padding:64px 0 44px}
+.fcols img{height:34px;width:auto;margin-bottom:18px}
+.ftag{max-width:22em;color:#A9BAD0;font-size:15.5px;line-height:1.55;margin:0}
+.fh{font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#7F9CC4;margin:0 0 18px}
+.fl{display:flex;flex-direction:column;gap:11px}
+.fl a{color:#C9D6E6;text-decoration:none;width:max-content;position:relative;transition:color .2s,transform .2s}
+.fl a:hover{color:#fff;transform:translateX(4px)}
+.fl .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:9px;transform:rotate(45deg)}
+.fl a.mail{color:#FF8E8E;font-weight:700}
+.fbot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0 30px;border-top:1px solid #14294A;font-size:13px;color:#6F86A6}
+.totop{position:fixed;right:16px;bottom:16px;z-index:60;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#FF9E9E;color:#10253F;text-decoration:none;font:800 17px/1 system-ui,sans-serif;box-shadow:0 4px 12px rgba(16,37,63,.28);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.totop.on{opacity:1;visibility:visible;transform:none}.totop:hover{background:#fff}
+@media(max-width:560px){.totop{right:12px;bottom:12px;width:32px;height:32px}}
+@media(max-width:900px){.app h3{font-size:clamp(22px,6vw,26px)}
+ .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px}.hero .mark{width:min(88%,360px);margin-right:0;height:auto;justify-self:center;order:-1;margin-bottom:-4px}
+ .grid3,.apps{grid-template-columns:1fr}.two{grid-template-columns:1fr;gap:34px}
+ section{padding:64px 0}.fcols{grid-template-columns:1fr 1fr;padding-top:48px}.fcols>div:first-child{grid-column:1/-1}.bar{padding:0 16px;height:72px}.logo small{display:none}.logo img{height:38px}.cta{display:none}
+}
+nav a.h{white-space:nowrap}
+@media(max-width:900px){nav a.h{display:none}.burger{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* soft pass: pastel colours, thin module-colour lines, smaller link tiles */
+.btn.p,.cta{background:#FF9E9E}.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;width:190px;max-width:100%;padding:0 20px;font-size:14px;border-radius:999px;box-sizing:border-box}.btn.g{border-width:1.5px}.cta{font-size:13.5px;padding:9px 15px 9px 17px}
+.num{filter:saturate(.55) brightness(1.12)}
+.apps{gap:16px}
+.app{border:1.5px solid color-mix(in srgb,var(--ac) 75%,#fff);border-radius:16px;padding:18px 18px 16px;gap:10px}
+.app:hover{transform:translateY(-3px);border-color:var(--ac)}
+.app::before{right:-26px;top:-26px;width:190px;height:190px;background:radial-gradient(var(--ac) 20%,transparent 23%) 0 0/9px 9px;opacity:.7}
+.app::after{right:16px;top:13px;font-size:11px;opacity:.45}
+.app img{width:46px;height:46px;border:0;background:transparent;border-radius:24%;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 80%,#10253F);transform:none}
+.app:hover img{transform:scale(1.05)}
+.app h3{font-size:clamp(17px,1.5vw,20px)}.app.bill{--at:#2457A6}.app.book{--at:#8A6200}.app.match{--at:#0A6FA8}.app.start{--at:#0B7A3B}.app.done{--at:#5B24B8}
+.app h3 b{color:var(--at,var(--ac2))}.app .go{color:#10253F}
+.app p{font-size:14.5px;line-height:1.5}
+.app .go{font-size:11px}
+.app .tag{transform:none;border:1px solid color-mix(in srgb,var(--ac) 70%,#fff);box-shadow:none;font-size:10.5px;padding:3px 9px;border-radius:999px;background:#fff}
+.app .tag.live{background:#D6F3E4}.app .tag.pilot{background:#FFF0B3}.app .tag.proto{background:#FFD3D3}
+.app.more{border-color:#10253F}.app.more::before{opacity:.5}
+@media(max-width:900px){.app h3{font-size:clamp(18px,5vw,21px)}}
+/* soft pass 2: smaller tiles and buttons */
+.app::before{width:150px;height:150px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 78% 22%,#000 12%,transparent 62%);mask-image:radial-gradient(circle at 78% 22%,#000 12%,transparent 62%)}
+.btn{height:38px;width:200px;padding:0 14px;white-space:nowrap;font-size:13.5px}.cta{font-size:13px;padding:8px 14px 8px 16px}
+.addr{margin:22px auto 0!important;font-size:14px!important;color:var(--mute)}
+.fbot a.lg{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}.fbot a.lg:hover{opacity:1}
+.card{padding:20px 22px;border-radius:14px}.card p{font-size:14.5px;line-height:1.55}.card h3{font-size:clamp(15px,1.3vw,17px);margin:10px 0 8px}
+.num{width:36px;height:36px;border-radius:10px;font-size:18px}
+.apps{gap:12px}
+.app{padding:14px 16px 12px;gap:8px;border-radius:14px}
+.app img{width:38px;height:38px}.app .top{gap:10px}
+.app h3{font-size:clamp(15px,1.3vw,17.5px)}.app p{font-size:13.5px;line-height:1.5}
+.app .go{font-size:10.5px}.app .tag{font-size:10px;padding:2px 8px}
+.app::after{font-size:10px;right:14px;top:11px}
+.app.more .btn{margin-top:4px}
+.dark-card,.name-card{border-radius:14px}
+.app .go{align-self:flex-start;text-decoration:none;position:relative;z-index:3;padding:4px 0}.app .go:hover{text-decoration:underline;text-underline-offset:4px}
+.app.book h3 b{color:#FFD400;-webkit-text-stroke:1.2px #10253F;paint-order:stroke fill}
+.cta{height:34px;padding:0 14px 0 16px;border-radius:999px;box-sizing:border-box}
+.hero p.tagl{font:800 clamp(18px,2vw,22px)/1.3 Syne,system-ui,sans-serif;color:#10253F;margin:22px 0 -10px;letter-spacing:-.01em}
+.logo small{font-size:12px;letter-spacing:.12em}
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:34px;height:34px;padding:0;margin-left:6px;border-radius:50%;border:1px solid rgba(143,170,205,.3);background:rgba(7,18,34,.55);cursor:pointer}
+.burger i{display:block;width:14px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+.burger.open i:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger.open i:nth-child(2){opacity:0}.burger.open i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none;position:absolute;left:0;right:0;top:100%;z-index:70;background:#0B1B2E;border-bottom:2px solid #FF9E9E;box-shadow:0 14px 30px rgba(7,18,34,.35);padding:8px 16px 14px}
+.mnav.open{display:block}
+.mnav a{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:14px 8px;border-bottom:1px solid rgba(143,170,205,.18)}.mnav a:last-child{border-bottom:0;color:#FF9E9E}.mnav a:active{background:rgba(255,255,255,.06)}
+@media(max-width:900px){.burger{display:flex}.bar nav{margin-left:auto}}
+@media(min-width:901px){.mnav,.mnav.open{display:none}}
+
+/* control center */
+.cc{background:#fff;color:var(--ink);padding:72px 0}.cc .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.cc h2{color:var(--ink);margin:6px 0 14px}.cc p{color:var(--mute);margin:0 0 22px;max-width:56ch}
+.cc .btns{display:flex;gap:12px;flex-wrap:wrap}
+.ct{position:relative;aspect-ratio:1.2;min-height:300px;overflow:hidden;border:1.5px solid #2B4B73;border-radius:22px;background:radial-gradient(ellipse at 50% 48%,#2a5071aa,transparent 68%),#142d4b}
+.ct svg{width:100%;height:100%;position:absolute;inset:0}.ct-orbit{fill:none;stroke:#6a99be66;stroke-width:.35}
+.ct-link{stroke:#84bcdf9e;stroke-width:.5;fill:none;stroke-dasharray:2 2;animation:ctflow 8s linear infinite}.ct-link.hot{stroke:#ff6577;stroke-width:.65}
+.ct-globe{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #8bc5e8;border-radius:50%;background:radial-gradient(circle at 34% 24%,#a5d3ee 0%,#3b7198 35%,#123452 64%,#081c31 88%);box-shadow:0 0 35px #6eabd05e,inset -14px -10px 30px #06192f99;overflow:hidden;z-index:3}
+.ct-globe:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 12px,#d0efff26 13px 14px,transparent 15px 28px),repeating-linear-gradient(0deg,transparent 0 16px,#d0efff30 17px 18px,transparent 19px 34px);animation:ctrot 10s linear infinite}
+.ct-globe:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 45%,#071c32aa);border-radius:50%}
+.ct-gl{z-index:1;text-align:center;text-shadow:0 2px 8px #061828;color:#fff;font:800 clamp(15px,2.4vw,24px)/1 Syne,system-ui,sans-serif;letter-spacing:-.04em}.ct-gl b{color:#FF6B6B}.ct-gl small{display:block;font:700 7px/1 system-ui,sans-serif;letter-spacing:2px;margin-top:6px}
+.ct-base{position:absolute;left:50%;top:77%;width:28%;height:9%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #9fb5ca;background:radial-gradient(ellipse,#122a41 15%,#9fbcd0 17%,#557895 37%,#ed3447 39%,#163652 43%,#bcd2e2 61%,#315471 70%);box-shadow:0 10px 0 #0b1d2e,0 15px 20px #030b17;opacity:.85}
+.ct-beam{position:absolute;left:42%;top:49%;width:16%;height:28%;background:linear-gradient(0deg,#ec2c4970,transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0% 100%)}
+.ct-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;justify-content:center;width:25%;padding:7px 4px;border:1.5px solid var(--c);border-radius:10px;background:#172d44f5;color:#fff;font:800 clamp(10px,1.3vw,13px)/1 Syne,system-ui,sans-serif;white-space:nowrap;box-shadow:0 5px 16px #030a1644}.ct-node b{color:var(--c)}
+/* light variant */
+.ct{background:radial-gradient(ellipse at 50% 48%,#dfe9f5,transparent 70%),#F5F7FA;border:1.5px solid #D3DBE6}
+.ct-orbit{stroke:#10253F33}.ct-link{stroke:#10253F66}.ct-link.hot{stroke:#E0354A}
+.ct-node{background:#fff;color:#10253F;border-width:2px;box-shadow:0 4px 12px #10253F1f}
+.ct-node b{-webkit-text-stroke:0}.ct-node[style*="#FFD400"] b{-webkit-text-stroke:.7px #10253F;paint-order:stroke fill}
+.ct-base{box-shadow:0 10px 0 #c5d0de,0 15px 20px #10253f33}
+.ct-beam{background:linear-gradient(0deg,#ec2c4960,transparent)}
+.ct-globe{box-shadow:0 8px 30px #10253f40,inset -14px -10px 30px #06192f99}
+@keyframes ctflow{to{stroke-dashoffset:-40}}@keyframes ctrot{to{background-position:56px 0,0 34px}}
+@media(prefers-reduced-motion:reduce){.ct-link,.ct-globe:before{animation:none}}
+@media(max-width:900px){.cc .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<link rel="stylesheet" href="assets/contact.css">
+<link rel="stylesheet" href="assets/layout.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header>
+ <div class="bar">
+  <a class="logo" href="#top" aria-label="piqset"><img src="assets/piqset-lockup-dark.svg" alt="piqset" width="193" height="46"><small><span data-i="tg1">Easy piq.</span></small></a>
+  <nav>
+   <a class="h" href="#what"><em>01</em><span data-i="nav1">What we do</span></a>
+   <a class="h" href="#apps"><em>02</em><span data-i="nav2">Apps</span></a>
+   <a class="h" href="pricing.html"><em>03</em><span data-i="navp">Pricing</span></a>
+   <a class="h" href="#about"><em>04</em><span data-i="nav3">About</span></a>
+   <button class="lang" id="lang" type="button" aria-label="Language" data-l="en"><i></i><span>EN</span><span>SR</span></button>
+   <a class="cta" href="#contact"><span data-i="nav4">Contact</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+ </div>
+ <div class="mnav" id="mnav">
+  <a href="#what" data-i="nav1">What we do</a><a href="#apps" data-i="nav2">Apps</a><a href="pricing.html" data-i="navp">Pricing</a><a href="#about" data-i="nav3">About</a><a href="#contact" data-i="nav4">Contact</a>
+ </div>
+ <script>(function(){var b=document.getElementById("burger"),m=document.getElementById("mnav");if(!b||!m)return;function c(){m.classList.remove("open");b.classList.remove("open");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(){var o=m.classList.toggle("open");b.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false")});m.addEventListener("click",function(e){if(e.target.tagName=="A")c()});document.addEventListener("keydown",function(e){if(e.key=="Escape")c()});window.addEventListener("resize",function(){if(window.innerWidth>900)c()})})();</script>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="eyebrow" data-i="tagl">Small apps. Big relief.</div>
+   <h1 data-i="h1">Software that fixes everyday problems.</h1>
+   <p class="lead" data-i="lead">We are IT consultants with many years of hands-on experience. We turn the daily friction we see at work into small, practical apps that save time and make life easier.</p>
+   <div class="btns">
+    <a class="btn p" href="#apps" data-i="cta1">See our apps</a>
+    <a class="btn g" href="#contact" data-i="cta2">Talk to us</a>
+   </div>
+  </div>
+  <img class="mark" src="assets/piqset-hero.svg" alt="" width="640" height="540">
+ </div>
+</div>
+
+<section id="what">
+ <div class="wrap">
+  <div class="kicker" data-i="k1">What we do</div>
+  <h2 data-i="t1">Consulting that ships real tools.</h2>
+  <p class="sub" data-i="s1">We do not stop at a slide deck. We advise, and when a problem keeps coming back, we build the application that solves it.</p>
+  <div class="grid3">
+   <div class="card"><div class="num n1">1</div><h3 data-i="c1t">IT consulting</h3><p data-i="c1p">Software asset and licence management, IT service delivery, processes, reporting and governance, from people who have run them in practice.</p></div>
+   <div class="card"><div class="num n2">2</div><h3 data-i="c2t">App development</h3><p data-i="c2p">Lean web apps for small and mid-size teams: invoicing, booking, onboarding, task planning. Simple to start, easy to adapt.</p></div>
+   <div class="card"><div class="num n3">3</div><h3 data-i="c3t">Automation</h3><p data-i="c3p">We remove repetitive manual work with integrations, scripts and scheduled workflows, so your people can focus on what matters.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="apps" class="alt">
+ <div class="wrap">
+  <div class="kicker" data-i="k2">The piqset family</div>
+  <h2 data-i="t2">Six apps, one idea: make it easy.</h2>
+  <p class="sub" data-i="s2">Each app solves one everyday problem well. They share the same look, the same logic and the same care for your data.</p>
+  <div class="apps">
+   <article class="app bill" data-n="01"><div class="top"><img src="assets/apps/piqbill.svg" alt="" width="64" height="64"><h3>piq<b>BILL</b></h3></div><span class="tag live" data-i="live">Live</span><p data-i="a1">Invoicing for small businesses and sole proprietors. Create, send and track invoices without an accounting degree.</p><a class="go" href="piqbill.html" data-i="more">Learn more</a></article>
+   <article class="app book" data-n="02"><div class="top"><img src="assets/apps/piqbook.svg" alt="" width="64" height="64"><h3>piq<b>BOOK</b></h3></div><span class="tag pilot" data-i="pilot">In pilot</span><p data-i="a2">Appointments and bookings. Clients pick a free slot, you keep the calendar under control.</p><a class="go" href="piqbook.html" data-i="more">Learn more</a></article>
+   <article class="app match" data-n="03"><div class="top"><img src="assets/apps/piqmatch.svg" alt="" width="64" height="64"><h3>piq<b>MATCH</b></h3></div><span class="tag pilot" data-i="pilot">In pilot</span><p data-i="a3">Software portfolio management: compare your software, find overlaps and get a proposal for what to cut.</p><a class="go" href="piqmatch.html" data-i="more">Learn more</a></article>
+   <article class="app start" data-n="04"><div class="top"><img src="assets/apps/piqstart.svg" alt="" width="64" height="64"><h3>piq<b>START</b></h3></div><span class="tag proto" data-i="proto">Prototype</span><p data-i="a4">Onboarding of new colleagues: equipment, accounts and access handled as one checklist, with nothing forgotten.</p><a class="go" href="piqstart.html" data-i="more">Learn more</a></article>
+   <article class="app done" data-n="05"><div class="top"><img src="assets/apps/piqdone.svg" alt="" width="64" height="64"><h3>piq<b>DONE</b></h3></div><span class="tag pilot" data-i="pilot">In pilot</span><p data-i="a5">A team task planner that stays simple: what is today, what is planned, who does what.</p><a class="go" href="piqdone.html" data-i="more">Learn more</a></article>
+   <article class="app bite" data-n="06"><div class="top"><img src="assets/apps/piqbite.svg" alt="" width="64" height="64"><h3>piq<b>BITE</b></h3></div><span class="tag proto" data-i="proto">Prototype</span><p data-i="a7">A business assistant for small food producers and craft makers: online shop, recipes with costs, stock and orders in one place.</p><a class="go" href="piqbite.html" data-i="more">Learn more</a></article>
+   <article class="app more" data-n="07"><h3 data-i="a6t">Your idea next?</h3><p data-i="a6p">Have an everyday problem that deserves an app? Tell us about it.</p><a class="btn p" href="#contact" data-i="cta2">Talk to us</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="control" class="cc">
+ <div class="wrap">
+  <div>
+   <div class="kicker" data-i="kcc">PlastikIQ Control Center</div>
+   <h2 data-i="tcc">One place to see the whole ecosystem.</h2>
+   <p data-i="scc">The Control Center is our internal hub for products, business and infrastructure across the piqset family. It is a private pilot for authorised users.</p>
+   <div class="btns"><a class="btn p" href="https://control.piqset.com/about.html" data-i="ccmore">About the Control Center</a><a class="btn g" href="https://control.piqset.com/" data-i="cclogin">Sign in</a></div>
+  </div>
+  <div class="ct" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse class="ct-orbit" cx="50" cy="47" rx="39" ry="33"/><ellipse class="ct-orbit" cx="50" cy="47" rx="27" ry="37"/><ellipse class="ct-orbit" cx="50" cy="47" rx="38" ry="23"/><path class="ct-link hot" d="M50 47 Q32 20 23 17"/><path class="ct-link" d="M50 47 Q66 20 77 17"/><path class="ct-link" d="M50 47 Q24 36 15 45"/><path class="ct-link hot" d="M50 47 Q76 36 85 45"/><path class="ct-link" d="M50 47 Q26 57 23 77"/><path class="ct-link" d="M50 47 Q74 57 77 77"/></svg><div class="ct-beam"></div><div class="ct-base"></div><div class="ct-globe"><div class="ct-gl">piq<b>SET</b><small>EKOSISTEM</small></div></div><span class="ct-node" style="--x:23%;--y:17%;--c:#2457A6">piq<b>BILL</b></span><span class="ct-node" style="--x:77%;--y:17%;--c:#00B7FF">piq<b>MATCH</b></span><span class="ct-node" style="--x:15%;--y:45%;--c:#1DBF73">piq<b>START</b></span><span class="ct-node" style="--x:85%;--y:45%;--c:#D81B6A">piq<b>BITE</b></span><span class="ct-node" style="--x:23%;--y:77%;--c:#FFD400">piq<b>BOOK</b></span><span class="ct-node" style="--x:77%;--y:77%;--c:#7B3FE4">piq<b>DONE</b></span></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap two">
+  <div>
+   <div class="kicker" data-i="k3">About us</div>
+   <h2 data-i="t3">Built by people who do this work every day.</h2>
+   <ul class="list">
+    <li><i></i><div><b data-i="w1t">Years of real experience</b><span data-i="w1p">Our apps come from problems we have solved on the job, not from guesses.</span></div></li>
+    <li><i></i><div><b data-i="w2t">Practical, not complicated</b><span data-i="w2p">Small tools that do one thing well and can be used on day one.</span></div></li>
+    <li><i></i><div><b data-i="w3t">Lean and transparent</b><span data-i="w3p">Modern cloud services, clear pricing, no heavy projects and no lock-in surprises.</span></div></li>
+   </ul>
+  </div>
+  <div class="quote">
+   <h3 data-i="qt">The name</h3>
+   <p data-i="q1">piq is the family prefix: a quick, sharp pick of the right tool. set is the toolbox they come from.</p>
+   <p data-i="q2">We do business in the USA and Serbia, with the aim of expanding into further markets.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="wrap">
+  <h2 data-i="t4">Let's make your day easier.</h2>
+  <p data-i="s4">Tell us what slows you down. We will tell you honestly whether an existing app, a small automation or a custom build is the right answer.</p>
+  <div class="btns" style="justify-content:center"><a class="btn p" href="mailto:info@piqset.com" id="mail">info@piqset.com</a><a class="btn g" href="tel:+381693020542">+381 69 30 20 542</a></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <img class="ghost" src="assets/piqset-mark-dark.svg" alt="" aria-hidden="true">
+ <div class="wrap">
+  <div class="fcols">
+   <div>
+    <img src="assets/piqset-lockup-dark.svg" alt="piqset" width="215" height="51">
+    <p class="ftag" data-i="ft_tag">Software that fixes everyday problems.</p>
+   </div>
+   <div>
+    <p class="fh" data-i="ft_nav">Explore</p>
+    <div class="fl"><a href="#what" data-i="nav1">What we do</a><a href="#apps" data-i="nav2">Apps</a><a href="pricing.html" data-i="navp">Pricing</a><a href="#about" data-i="nav3">About</a><a href="#control" data-i="navcc">Control Center</a><a href="#contact" data-i="nav4">Contact</a></div>
+   </div>
+   <div>
+    <p class="fh" data-i="ft_apps">The family</p>
+    <div class="fl">
+     <a href="#apps"><span class="dot" style="background:#6C9BE8"></span>piqBILL</a>
+     <a href="#apps"><span class="dot" style="background:#FFD400"></span>piqBOOK</a>
+     <a href="#apps"><span class="dot" style="background:#00B7FF"></span>piqMATCH</a>
+     <a href="#apps"><span class="dot" style="background:#1DBF73"></span>piqSTART</a>
+     <a href="#apps"><span class="dot" style="background:#B07CFF"></span>piqDONE</a>
+     <a href="piqbite.html"><span class="dot" style="background:#FF8DBB"></span>piqBITE</a>
+    </div>
+   </div>
+   <div>
+    <p class="fh" data-i="ft_contact">Contact</p>
+    <div class="fl"><a class="mail" href="mailto:info@piqset.com">info@piqset.com</a><a href="tel:+381693020542">+381 69 30 20 542</a><a href="https://piqset.com">piqset.com</a></div>
+   </div>
+  </div>
+  <div class="fbot">
+   <span>© <span id="y">2026</span> PlastikIQ d.o.o. · PIB 115022507 · MB 22106139 · <a class="lg" href="terms.html" data-i="lg_terms">Terms of use</a> · <a class="lg" href="privacy.html" data-i="lg_priv">Privacy policy</a></span>
+   <a class="totop" id="up" href="#" aria-label="Back to top">↑</a><script>(function(){var u=document.getElementById("up");if(!u)return;function t(){u.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>300)}u.addEventListener("click",function(e){e.preventDefault();var r=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})});window.addEventListener("scroll",t,{passive:true});t();if((document.documentElement.lang||"").indexOf("sr")==0)u.setAttribute("aria-label","Na vrh")})();</script>
+  </div>
+ </div>
+</footer>
+
+<script>
+var D={
+en:{more:"Learn more",tg1:"Easy piq.",tagl:"Small apps. Big relief.",ft_tag:"Software that fixes everyday problems.",ft_nav:"Explore",ft_apps:"The family",ft_contact:"Contact",ft_top:"Back to top",skip:"Skip to content",nav1:"What we do",nav2:"Apps",lg_terms:"Terms of use",lg_priv:"Privacy policy",addr:"PlastikIQ d.o.o. · Bagdalski venac 12, 37000 Kruševac, Serbia",navp:"Pricing",nav3:"About",nav4:"Contact",eye:"IT consultants · app makers",h1:"Software that fixes everyday problems.",lead:"We are IT consultants with many years of hands-on experience. We turn the daily friction we see at work into small, practical apps that save time and make life easier.",cta1:"See our apps",cta2:"Talk to us",
+k1:"What we do",t1:"Consulting that ships real tools.",s1:"We do not stop at a slide deck. We advise, and when a problem keeps coming back, we build the application that solves it.",
+c1t:"IT consulting",c1p:"Software asset and licence management, IT service delivery, processes, reporting and governance, from people who have run them in practice.",c2t:"App development",c2p:"Lean web apps for small and mid-size teams: invoicing, booking, onboarding, task planning. Simple to start, easy to adapt.",c3t:"Automation",c3p:"We remove repetitive manual work with integrations, scripts and scheduled workflows, so your people can focus on what matters.",
+k2:"The piqset family",t2:"Six apps, one idea: make it easy.",s2:"Each app solves one everyday problem well. They share the same look, the same logic and the same care for your data.",live:"Live",pilot:"In pilot",proto:"Prototype",
+a1:"Invoicing for small businesses and sole proprietors. Create, send and track invoices without an accounting degree.",a2:"Appointments and bookings. Clients pick a free slot, you keep the calendar under control.",a3:"Software portfolio management: compare your software, find overlaps and get a proposal for what to cut.",a4:"Onboarding of new colleagues: equipment, accounts and access handled as one checklist, with nothing forgotten.",a5:"A team task planner that stays simple: what is today, what is planned, who does what.",a7:"A business assistant for small food producers and craft makers: online shop, recipes with costs, stock and orders in one place.",openapp:"Open the app",a6t:"Your idea next?",a6p:"Have an everyday problem that deserves an app? Tell us about it.",
+kcc:"PlastikIQ Control Center",tcc:"One place to see the whole ecosystem.",scc:"The Control Center is our internal hub for products, business and infrastructure across the piqset family. It is a private pilot for authorised users.",ccmore:"About the Control Center",cclogin:"Sign in",navcc:"Control Center",k3:"About us",t3:"Built by people who do this work every day.",w1t:"Years of real experience",w1p:"Our apps come from problems we have solved on the job, not from guesses.",w2t:"Practical, not complicated",w2p:"Small tools that do one thing well and can be used on day one.",w3t:"Lean and transparent",w3p:"Modern cloud services, clear pricing, no heavy projects and no lock-in surprises.",
+qt:"The name",q1:"piq is the family prefix: a quick, sharp pick of the right tool. set is the toolbox they come from.",q2:"We do business in the USA and Serbia, with the aim of expanding into further markets.",
+t4:"Let's make your day easier.",s4:"Tell us what slows you down. We will tell you honestly whether an existing app, a small automation or a custom build is the right answer."},
+sr:{more:"Saznaj više",tg1:"Easy piq.",tagl:"Male aplikacije. Veliko olakšanje.",ft_tag:"Softver koji rešava svakodnevne probleme.",ft_nav:"Istraži",ft_apps:"Porodica",ft_contact:"Kontakt",ft_top:"Na vrh",skip:"Pređi na sadržaj",nav1:"Šta radimo",nav2:"Aplikacije",lg_terms:"Uslovi korišćenja",lg_priv:"Politika privatnosti",addr:"PlastikIQ d.o.o. · Bagdalski venac 12, 37000 Kruševac, Srbija",navp:"Cene",nav3:"O nama",nav4:"Kontakt",eye:"IT konsultanti · razvoj aplikacija",h1:"Softver koji rešava svakodnevne probleme.",lead:"Mi smo IT konsultanti sa višegodišnjim iskustvom u praksi. Svakodnevne muke koje viđamo na poslu pretvaramo u male, praktične aplikacije koje štede vreme i olakšavaju život.",cta1:"Pogledaj aplikacije",cta2:"Javi nam se",
+k1:"Šta radimo",t1:"Konsalting koji isporučuje prave alate.",s1:"Ne završavamo na prezentaciji. Savetujemo, a kada se problem stalno vraća, napravimo aplikaciju koja ga rešava.",
+c1t:"IT konsalting",c1p:"Upravljanje softverskom imovinom i licencama, isporuka IT usluga, procesi, izveštavanje i kontrola, od ljudi koji su ih vodili u praksi.",c2t:"Razvoj aplikacija",c2p:"Lagane veb aplikacije za mala i srednja preduzeća: fakturisanje, zakazivanje, uvođenje novih kolega, planiranje zadataka. Jednostavne za početak, lake za prilagođavanje.",c3t:"Automatizacija",c3p:"Uklanjamo ponavljajući ručni rad integracijama, skriptama i zakazanim tokovima, da se vaši ljudi posvete bitnom.",
+k2:"piqset porodica",t2:"Šest aplikacija, jedna ideja: neka bude lako.",s2:"Svaka aplikacija dobro rešava jedan svakodnevni problem. Dele isti izgled, istu logiku i istu brigu o vašim podacima.",live:"U upotrebi",pilot:"U pilotu",proto:"Prototip",
+a1:"Fakturisanje za mala preduzeća i preduzetnike. Izdajte, pošaljite i pratite fakture bez knjigovodstvenog znanja.",a2:"Termini i zakazivanje. Klijenti biraju slobodan termin, a vi imate kalendar pod kontrolom.",a3:"Upravljanje softverskim portfoliom: uporedite softver, pronađite preklapanja i dobijte predlog šta da ukinete.",a4:"Uvođenje novih kolega: oprema, nalozi i pristupi u jednoj kontrolnoj listi, bez propusta.",a5:"Planer zadataka za tim koji ostaje jednostavan: šta je danas, šta je planirano, ko šta radi.",a7:"Poslovni asistent za male proizvođače hrane i zanatlije: online prodavnica, recepture sa troškovima, zalihe i porudžbine na jednom mestu.",openapp:"Otvori aplikaciju",a6t:"Vaša ideja je sledeća?",a6p:"Imate svakodnevni problem koji zaslužuje aplikaciju? Ispričajte nam.",
+kcc:"PlastikIQ Control Center",tcc:"Jedno mesto za pregled celog ekosistema.",scc:"Control Center je naše interno središte za proizvode, poslovanje i infrastrukturu piqset porodice. Privatni je pilot za ovlašćene korisnike.",ccmore:"O Control Center-u",cclogin:"Prijava",navcc:"Control Center",k3:"O nama",t3:"Prave ga ljudi koji ovaj posao rade svaki dan.",w1t:"Godine pravog iskustva",w1p:"Naše aplikacije dolaze iz problema koje smo rešavali na poslu, a ne iz nagađanja.",w2t:"Praktično, ne komplikovano",w2p:"Mali alati koji rade jednu stvar dobro i koriste se od prvog dana.",w3t:"Lagano i transparentno",w3p:"Moderne cloud usluge, jasne cene, bez teških projekata i neprijatnih iznenađenja.",
+qt:"Ime",q1:"piq je prefiks porodice: brz i oštar izbor pravog alata. set je kutija sa alatima iz koje dolaze.",q2:"Poslujemo u SAD i Srbiji, sa tendencijom proširenja na nova tržišta.",
+t4:"Hajde da vam olakšamo dan.",s4:"Recite nam šta vas usporava. Iskreno ćemo reći da li je pravo rešenje postojeća aplikacija, mala automatizacija ili izrada po meri."}};
+var L="en";
+try{var s=localStorage.getItem("piqset-lang");if(s)L=s;else if((navigator.language||"").toLowerCase().indexOf("sr")==0)L="sr"}catch(e){if((navigator.language||"").toLowerCase().indexOf("sr")==0)L="sr"}
+function apply(){document.documentElement.lang=L;var d=D[L];document.querySelectorAll("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(d[k])n.textContent=d[k]});document.getElementById("lang").setAttribute("data-l",L);document.title=L=="en"?"piqset — software that fixes everyday problems":"piqset — softver koji rešava svakodnevne probleme"}
+document.getElementById("lang").onclick=function(){L=L=="en"?"sr":"en";try{localStorage.setItem("piqset-lang",L)}catch(e){}apply()};
+document.getElementById("y").textContent=new Date().getFullYear();
+apply();
+(function(){var ls=[].slice.call(document.querySelectorAll("nav a.h")),ids=ls.map(function(a){var h=a.getAttribute("href");return h.charAt(0)=="#"?document.querySelector(h):null});
+function f(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;var y=h.scrollTop+160,c=-1;ids.forEach(function(e,i){if(e&&e.offsetTop<=y)c=i});ls.forEach(function(a,i){a.classList.toggle("on",i==c)})}
+addEventListener("scroll",f,{passive:true});f()})();
+</script>
+<script src="assets/modcolor.js" defer></script>
+<script src="assets/contact.js" defer></script>
+</body>
+</html>

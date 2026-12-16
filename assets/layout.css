@@ -1,0 +1,24 @@
+/* Layout rule: dark header + dark footer, everything between is white,
+   sections are separated by the same colour line that sits under the header. */
+main{background:#fff;overflow-x:clip}
+main section,main .alt,main .others,main .hero,main .phero,main .prh,main .pcta,main .contact{background:#fff}
+main>*{border-top:0;border-bottom:0}
+main>*+*{position:relative}
+main>*+*::before{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;top:0;height:3px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,#FF6B6B,#FFD400,#00B7FF 60%,transparent)}
+/* cards that relied on the grey section background keep a visible edge on white */
+.alt .card{border-color:var(--line,#E3E8EF)}
+main>.wrap:has(+.pcta){padding-bottom:56px}
+main>.prh+.wrap{padding-top:44px}
+
+/* Fixed frame: header on top and footer at the bottom stay in place, content scrolls between them */
+html{scroll-padding-top:96px}
+body{padding-top:86px;padding-bottom:54px}
+header{position:fixed;top:0;left:0;right:0;z-index:100}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:100;overflow:visible}
+footer::before,footer .ghost,footer .fcols{display:none}
+footer .wrap{max-width:1120px}
+footer .fbot{padding:14px 0;border-top:0;font-size:12.5px;line-height:1.35}
+footer .fbot>span{flex:1 1 auto}
+.totop{bottom:66px}
+@media(max-width:700px){body{padding-bottom:64px}footer .fbot{padding:8px 0;font-size:11px;gap:8px;flex-wrap:nowrap}.totop{bottom:74px}}
