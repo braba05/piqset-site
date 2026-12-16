@@ -22,3 +22,13 @@ footer .fbot{padding:14px 0;border-top:0;font-size:12.5px;line-height:1.35}
 footer .fbot>span{flex:1 1 auto}
 .totop{bottom:66px}
 @media(max-width:700px){body{padding-bottom:64px}footer .fbot{padding:8px 0;font-size:11px;gap:8px;flex-wrap:nowrap}.totop{bottom:74px}}
+
+/* Big footer block at the end of the page (links, family, contact). The thin legal bar stays fixed at the bottom. */
+.fbig{position:relative;background:#071222;color:#8FA2BC;font-size:14.5px;overflow:hidden;border-top:1px solid #16304F;padding-bottom:54px}
+.fbig::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(143,170,205,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,170,205,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 30% 0%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 30% 0%,#000,transparent 70%);pointer-events:none}
+.fbig::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent 5%,#FF6B6B,#FFD400,#00B7FF,transparent 95%);opacity:.85}
+.fbig .wrap{max-width:1120px;position:relative}
+body{padding-bottom:0}
+@media(max-width:700px){.fbig{padding-bottom:64px}}
+/* same nav positions in EN and SR: fixed item widths (widest label of both languages) */
+@media(min-width:901px){nav a.h{justify-content:center}nav a.h:nth-of-type(1){width:130px}nav a.h:nth-of-type(2){width:116px}nav a.h:nth-of-type(3){width:97px}nav a.h:nth-of-type(4){width:101px}}
