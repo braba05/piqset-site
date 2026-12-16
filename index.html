@@ -364,7 +364,7 @@ nav a.h{white-space:nowrap}
 <ul><li data-i="cx_f1"></li><li data-i="cx_f2"></li><li data-i="cx_f3"></li></ul>
 <a class="btn p" href="mailto:info@piqset.com?subject=piq%20custom%20app" data-i="cx_b"></a></article></div></section></div>
 <p class="pnote" data-i="note"></p>
-<div class="pfaq"><h3 data-i="fqh"></h3><details><summary data-i="fq0"></summary><p data-i="fa0"></p></details><details><summary data-i="fq1"></summary><p data-i="fa1"></p></details><details><summary data-i="fq2"></summary><p data-i="fa2"></p></details><details><summary data-i="fq3"></summary><p data-i="fa3"></p></details></div>
+<div class="pfaq"><h3 data-i="fqh"></h3><details><summary data-i="fq0"></summary><p data-i="fa0"></p></details><details><summary data-i="fq1"></summary><p data-i="fa1"></p></details><details><summary data-i="fq2"></summary><p data-i="fa2"></p></details><details><summary data-i="fq3"></summary><p data-i="fa3"></p></details><details><summary data-i="fq4"></summary><p data-i="fa4"></p></details><details><summary data-i="fq5"></summary><p data-i="fa5"></p></details><details><summary data-i="fq6"></summary><p data-i="fa6"></p></details></div>
 </div>
 <div class="pcta"><div class="wrap"><h2 data-i="ctat"></h2><p data-i="ctap"></p><div class="btns" style="justify-content:center"><a class="btn p" href="mailto:info@piqset.com?subject=piq%20demo" data-i="cta"></a></div></div></div>
 </section>
@@ -461,6 +461,12 @@ PD.en.fq2="How does annual billing work?";PD.sr.fq2="Kako funkcioniše godišnje
 PD.en.fa2="You pay for 10 months and use 12. That is 2 months free.";PD.sr.fa2="Plaćate 10 meseci, a koristite 12. Ušteda su 2 meseca.";
 PD.en.fq3="Can I pay in a foreign currency?";PD.sr.fq3="Mogu li da platim u stranoj valuti?";
 PD.en.fa3="Yes. The amount is calculated at the NBS middle rate for that currency.";PD.sr.fa3="Da. Obračun je po srednjem kursu NBS za tu valutu.";
+PD.en.fq4="Can I cancel whenever I want?";PD.sr.fq4="Mogu li da otkažem kad hoću?";
+PD.en.fa4="Yes. You can cancel at any time, with no notice period. You keep using the app until the end of the period you have already paid for. Unused time is not refunded.";PD.sr.fa4="Da. Pretplatu možete otkazati u bilo kom trenutku, bez otkaznog roka. Aplikaciju koristite do kraja već plaćenog perioda. Novac za neiskorišćeni period se ne vraća.";
+PD.en.fq5="Where is my data stored?";PD.sr.fq5="Gde se čuvaju moji podaci?";
+PD.en.fa5="Your data is stored on servers in Europe, and we process it only to provide the service. We comply with the Serbian Personal Data Protection Law and the GDPR. See the Privacy policy for details.";PD.sr.fa5="Podaci se čuvaju na serverima u Evropi, a obrađujemo ih samo da bismo pružili uslugu. Poštujemo Zakon o zaštiti podataka o ličnosti i GDPR. Više u Politici privatnosti.";
+PD.en.fq6="How do I reach support?";PD.sr.fq6="Kako stižem do podrške?";
+PD.en.fa6="Write to info@piqset.com or call +381 69 30 20 542. We reply on working days, within one working day.";PD.sr.fa6="Pišite nam na info@piqset.com ili nas pozovite na +381 69 30 20 542. Odgovaramo radnim danima, u roku od jednog radnog dana.";
 PD.en.or="or";PD.sr.or="ili";PD.en.yr="per year · 2 months free";PD.sr.yr="godišnje · 2 meseca besplatno";for(var l in PD)for(var k in PD[l])if(!(k in D[l]))D[l][k]=PD[l][k];
 function apply(){document.documentElement.lang=L;var d=D[L];document.querySelectorAll("[data-i]").forEach(function(n){var k=n.getAttribute("data-i");if(d[k])n.textContent=d[k]});document.getElementById("lang").setAttribute("data-l",L);document.title=L=="en"?"piqset — software that fixes everyday problems":"piqset — softver koji rešava svakodnevne probleme"}
 document.getElementById("lang").onclick=function(){L=L=="en"?"sr":"en";try{localStorage.setItem("piqset-lang",L)}catch(e){}apply()};
