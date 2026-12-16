@@ -29,7 +29,11 @@
   }
   var q=[],busy=false;
   function flush(){busy=false;var l=q;q=[];l.forEach(function(n){if(n.isConnected||n.parentNode)scan(n)})}
-  function go(){scan(document.body);document.documentElement.classList.remove("pq-wait");
+  function reveal(){document.documentElement.classList.remove("pq-wait")}
+  function go(){scan(document.body);
+    /* reveal only after Syne is loaded, so the layout does not jump on font swap */
+    try{Promise.all([document.fonts.load("800 1em Syne"),document.fonts.load("700 1em Syne"),document.fonts.ready]).then(reveal,reveal)}catch(e){reveal()}
+
     new MutationObserver(function(ms){
       ms.forEach(function(m){
         if(m.type==="characterData")q.push(m.target);
