@@ -1,1 +1,15 @@
-{ "cleanUrls": false }
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/pricing.html",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "permanent": false
+    }
+  ]
+}
