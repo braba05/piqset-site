@@ -1,16 +1,16 @@
 /* One navigation feel for the whole site.
-   - links to a section on the same page: smooth glide (700 ms)
-   - links to another page: the page fades out (280 ms), the next one fades in (500 ms, CSS in each page)
+   - links to a section on the same page: smooth glide (800 ms, starts at once)
+   - links to another page: the next page opens at once and fades in (350 ms, CSS in each page)
    - arriving on a page with #section: starts at the top and glides down to it
    Same easing everywhere, no jumps. Respects prefers-reduced-motion. */
 (function(){
   var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var DUR=700,LEAVE=280,raf=0;
+  var DUR=800,LEAVE=0,raf=0;
   var st=document.createElement("style");
   st.textContent="@keyframes pqout{to{opacity:0;transform:translateY(-10px)}}html.pq-leave main{animation:pqout .28s ease both}@media (prefers-reduced-motion:reduce){html.pq-leave main{animation:none}}";
   document.head.appendChild(st);
   try{history.scrollRestoration="manual"}catch(e){}
-  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function ease(t){return 1-Math.pow(1-t,3)} /* starts moving at once, settles softly */
   function offset(el){
     var cs=getComputedStyle(el),h=getComputedStyle(document.documentElement);
     return (parseFloat(cs.scrollMarginTop)||0)+(parseFloat(h.scrollPaddingTop)||0);
@@ -55,8 +55,7 @@
     if(samePage(u))return;
     if(!/(\.html)?$/.test(u.pathname)&&!/\/$/.test(u.pathname))return;
     e.preventDefault();
-    document.documentElement.classList.add("pq-leave");
-    setTimeout(function(){location.href=a.href},RM?0:LEAVE);
+    location.href=a.href; /* no waiting: the next page opens at once */
     setTimeout(function(){document.documentElement.classList.remove("pq-leave")},2500);
   },true);
   addEventListener("pageshow",function(e){if(e.persisted)document.documentElement.classList.remove("pq-leave")});
@@ -65,7 +64,7 @@
     var el=target(location.hash);
     if(!el)return;
     scrollTo({top:0,behavior:"instant"});
-    setTimeout(function(){glide(el.getBoundingClientRect().top+scrollY-offset(el))},550);
+    requestAnimationFrame(function(){glide(el.getBoundingClientRect().top+scrollY-offset(el))});
   });
   addEventListener("popstate",function(){
     var el=target(location.hash);
