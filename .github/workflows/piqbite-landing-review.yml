@@ -1,25 +1,15 @@
-name: Verify public piqBITE page
+name: Capture the piqBITE demo
 on:
   push:
     branches: [check/piqbite-marketing]
 jobs:
-  public-site:
+  capture:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify piqset.com responses
-        run: |
-          for attempt in $(seq 1 12); do
-            curl -fsSL --max-time 12 -D headers "https://piqset.com/piqbite.html?verify=${GITHUB_RUN_ID}-${attempt}" -o page.html || true
-            if test -f page.html && grep -Fq 'href="#cene" data-i="seeprice"' page.html && grep -Fq 'id="cene"' page.html && grep -Fq 'class="bite-journey"' page.html; then
-              curl -fsSL --max-time 12 https://piqset.com/assets/piqbite-marketing.css -o marketing.css
-              grep -Fq 'prefers-reduced-motion' marketing.css
-              echo "Public page verified: same-page pricing, animated journey, and loaded styles."
-              exit 0
-            fi
-            sleep 5
-          done
-          grep -iE '^HTTP/|^server:|^x-vercel|^via:|^location:' headers || true
-          if test -f page.html; then
-            grep -oE 'href="[^"]*" data-i="seeprice"|id="cene"|<title>[^<]*</title>' page.html | head -n 8
-          fi
-          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node .github/piqbite-landing-review.cjs
