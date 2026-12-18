@@ -1,0 +1,23 @@
+name: piqBITE landing review
+on:
+  push:
+    branches: [check/piqbite-marketing]
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check both layouts
+        run: |
+          python3 -m http.server 8000 >/tmp/piqbite-http.log 2>&1 &
+          node .github/piqbite-landing-review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piqbite-landing-screenshots
+          path: checks/
