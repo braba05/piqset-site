@@ -1,15 +1,21 @@
-name: Capture the piqBITE demo
+name: Check the piqBITE screenshot and pricing link
 on:
   push:
     branches: [check/piqbite-marketing]
 jobs:
-  capture:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 41ede036bef08ab98cbea323f92403d8148578fb
+          path: page
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - run: node .github/piqbite-landing-review.cjs
+      - run: |
+          python3 -m http.server 8000 --directory page >/tmp/site.log 2>&1 &
+          node .github/piqbite-landing-review.cjs
