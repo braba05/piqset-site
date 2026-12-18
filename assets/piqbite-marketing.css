@@ -56,3 +56,8 @@
 @media(prefers-reduced-motion:reduce){
   .bite-motion-in .bite-whisk,.bite-motion-in .bite-mini-lid,.bite-motion-in .bite-van,.bite-motion-in .bite-pastry-lid,.bite-motion-in .bite-outcomes li{animation:none}
 }
+
+.bite-demo-frame{overflow:hidden;border:1px solid #eadfe4;border-radius:14px;background:#fff;box-shadow:0 10px 26px rgb(16 37 63/.10)}
+.bite-demo-frame-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #f2dce7;background:#fff1f6;color:var(--navy);font-size:14px}
+.bite-demo-frame-head img{display:block;width:28px;height:28px;flex:none}
+.bite-demo-shot-image{display:block;width:100%;height:auto}
