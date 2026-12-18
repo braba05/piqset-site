@@ -1,0 +1,58 @@
+.bite-journey,.bite-outcomes{list-style:none;padding:0}
+.bite-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 32px}
+.bite-journey li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.bite-journey h3{font-size:18px;margin:0 0 4px;color:var(--navy)}
+.bite-journey p{font-size:15px;line-height:1.45;margin:0;color:#33405a}
+.bite-symbol{width:48px;height:48px;display:grid;place-items:center;flex:none;position:relative;border-radius:12px;background:#fce7f0;color:#a3114f}
+.bite-symbol--pack{background:#f5ebdc;color:#8c3f39}
+.bite-symbol--deliver{background:#e5efe9;color:#315e4c}
+.bite-bowl,.bite-whisk,.bite-mini-box,.bite-mini-lid,.bite-van{position:absolute;background:currentColor}
+.bite-bowl{width:26px;height:13px;top:23px;border-radius:2px 2px 12px 12px}
+.bite-whisk{width:4px;height:17px;top:10px;left:26px;border-radius:4px;transform:rotate(28deg);transform-origin:bottom}
+.bite-mini-box{width:24px;height:16px;top:21px;border-radius:2px;box-shadow:inset 8px 0 rgb(255 255 255/.16)}
+.bite-mini-lid{width:27px;height:6px;top:17px;border-radius:2px}
+.bite-van{width:26px;height:13px;top:19px;border-radius:3px 7px 2px 2px}
+.bite-van::after{content:"";position:absolute;bottom:-4px;left:4px;width:6px;height:6px;border-radius:50%;background:var(--navy);box-shadow:13px 0 var(--navy)}
+.bite-motion-in .bite-whisk{animation:bite-stir .52s ease}
+.bite-motion-in .bite-mini-lid{animation:bite-pack .52s .12s ease}
+.bite-motion-in .bite-van{animation:bite-drive .52s .24s ease}
+.bite-benefit.blk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:24px;align-items:center;background:#fff5ee;border:1px solid #efded7;border-radius:18px;padding:clamp(20px,4vw,48px);margin:0 0 48px}
+.bite-benefit h2.mh{font-size:clamp(26px,4vw,42px);line-height:1.14;margin:0 0 12px;max-width:18ch}
+.bite-benefit-copy p{font-size:16px;line-height:1.5;margin:0 0 20px;max-width:43ch;color:#33405a}
+.bite-benefit-copy .btn{min-height:44px}
+.bite-benefit-scene{display:grid;align-content:center;justify-items:center;min-width:0;gap:16px;border-radius:14px;background:#fce7f0;padding:24px 16px}
+.bite-pastry{position:relative;isolation:isolate;width:min(54%,172px);aspect-ratio:1.65;margin-top:6px}
+.bite-pastry-lid{position:absolute;inset:0 0 46%;border:2px solid #ad315f;border-radius:12px 12px 3px 3px;background:#e58cac;box-shadow:inset 0 0 0 5px #efb1c8;transform:rotate(-7deg);transform-origin:72% 100%}
+.bite-pastry-tray{position:absolute;inset:28% 0 0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;gap:5px;padding:7px 10px 12px;border:2px solid #ad315f;border-bottom:9px solid #bc3e70;border-radius:8px 8px 11px 11px;background:#fff7ec;transform:rotate(-7deg)}
+.bite-pastry-tray i{display:block;width:83%;max-width:31px;aspect-ratio:1.34;border-radius:4px;background:#633629;box-shadow:inset 0 3px #9e6953}
+.bite-pastry-tray i:nth-child(2n){background:#8b5040;box-shadow:inset 0 3px #ad7c63}
+.bite-outcomes{width:min(100%,280px);display:grid;gap:7px;margin:0}
+.bite-outcomes li{display:flex;align-items:center;gap:10px;min-height:38px;padding:6px 10px;border-radius:8px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;line-height:1.28}
+.bite-outcome-icon{width:20px;height:20px;position:relative;flex:none;color:#a3114f}
+.bite-outcome-icon::before,.bite-outcome-icon::after{content:"";position:absolute}
+.bite-outcome-icon--order::before{inset:3px 4px;border:2px solid currentColor;border-radius:3px}
+.bite-outcome-icon--order::after{top:8px;left:8px;width:5px;height:2px;background:currentColor;box-shadow:0 4px currentColor}
+.bite-outcome-icon--stock::before{width:13px;height:11px;left:3px;top:6px;border:2px solid currentColor;border-radius:2px}
+.bite-outcome-icon--stock::after{width:17px;height:2px;left:2px;top:5px;background:currentColor;border-radius:2px}
+.bite-outcome-icon--margin::before{bottom:3px;left:3px;width:3px;height:6px;border-radius:1px;background:currentColor}
+.bite-outcome-icon--margin::after{bottom:3px;left:9px;width:3px;height:10px;border-radius:1px;background:currentColor;box-shadow:6px -4px currentColor}
+.bite-motion-in .bite-pastry-lid{animation:bite-open .65s ease}
+.bite-motion-in .bite-outcomes li{animation:bite-nudge .38s ease}
+.bite-motion-in .bite-outcomes li:nth-child(2){animation-delay:.14s}
+.bite-motion-in .bite-outcomes li:nth-child(3){animation-delay:.28s}
+@keyframes bite-stir{45%{transform:rotate(-24deg)}}
+@keyframes bite-pack{0%{transform:translateY(-9px) rotate(-13deg)}}
+@keyframes bite-drive{0%{transform:translateX(-7px)}65%{transform:translateX(3px)}}
+@keyframes bite-open{0%{transform:translateY(7px) rotate(-7deg)}60%{transform:translateY(-4px) rotate(-12deg)}}
+@keyframes bite-nudge{0%{transform:translateY(4px)}}
+@media(max-width:700px){
+  .bite-journey{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bite-journey li{flex-direction:row;align-items:center;gap:12px;padding:12px}
+  .bite-benefit.blk{grid-template-columns:minmax(0,1fr);gap:20px}
+  .bite-benefit-scene{grid-template-columns:minmax(44px,.5fr) minmax(0,1fr);align-items:center;gap:10px;padding:14px 10px}
+  .bite-pastry{width:min(90%,100px);margin-top:0}
+  .bite-pastry-tray{gap:2px;padding:3px 4px 4px;border-bottom-width:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bite-motion-in .bite-whisk,.bite-motion-in .bite-mini-lid,.bite-motion-in .bite-van,.bite-motion-in .bite-pastry-lid,.bite-motion-in .bite-outcomes li{animation:none}
+}
