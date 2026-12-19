@@ -1,0 +1,15 @@
+name: Check piqSET mail routing
+on:
+  push:
+    branches: [check/mail-routing]
+permissions: {}
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query public DNS
+        run: |
+          for record in NS MX; do
+            curl -fsS --max-time 10 "https://dns.google/resolve?name=piqset.com&type=$record" |
+              python3 -c 'import json, sys; r=json.load(sys.stdin); print("DNS result",r["Status"], r.get("Answer",[]))'
+          done
