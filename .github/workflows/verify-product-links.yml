@@ -1,0 +1,115 @@
+name: Verify product page links
+on:
+  push:
+    branches: ['verify/product-links-20261219']
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 03a7a35a8c50abef5b0bac66e453b807a52b1e80
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "03a7a35a8c50abef5b0bac66e453b807a52b1e80"
+      - name: Inspect the public site and application endpoints
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, urllib.request, re
+          sites = {"piqmatch":["/demo","/login"],"piqbill":["/?demo=1","/login"],"piqbite":["/demo","/business"],"piqbook":["/demo","/"],"piqdone":["/demo.html","/"],"piqstart":["/?demo=1","/"]}
+          urls = ["https://piqset.com/" + name + ".html" for name in sites]
+          urls += ["https://" + name[3:] + ".piqset.com" + path for name, paths in sites.items() for path in paths]
+          def check(url):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=12) as response:
+                      h = response.read().decode("utf-8", "replace")
+                      anchors = re.findall(r'<a[^>]*href="([^"]+)"[^>]*data-i="(?:openapp|seeprice)"[^>]*>', h)
+                      return url, response.status, response.geturl(), anchors, {key: response.headers.get(key) for key in ("server", "x-vercel-id", "cf-ray") if response.headers.get(key)}
+              except Exception as error:
+                  return url, str(error)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              for result in pool.map(check, urls):
+                  print(result)
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/piq-browser" playwright
+          "$RUNNER_TEMP/piq-browser/node_modules/.bin/playwright" install chromium
+      - name: Test the three links and scroll behavior on all six pages
+        run: |
+          cat > "$RUNNER_TEMP/links.cjs" <<'JS'
+          const assert = require('node:assert/strict');
+          const { chromium } = require(process.env.RUNNER_TEMP + '/piq-browser/node_modules/playwright');
+          const routes = {
+            "piqmatch": [
+              "/demo",
+              "/login"
+            ],
+            "piqbill": [
+              "/?demo=1",
+              "/login"
+            ],
+            "piqbite": [
+              "/demo",
+              "/business"
+            ],
+            "piqbook": [
+              "/demo",
+              "/"
+            ],
+            "piqdone": [
+              "/demo.html",
+              "/"
+            ],
+            "piqstart": [
+              "/?demo=1",
+              "/"
+            ]
+          };
+          const labels = {
+            sr: ['Besplatan demo', 'Otvori aplikaciju', 'Pogledaj cene →'],
+            en: ['Free demo', 'Open the app', 'See pricing →']
+          };
+          async function verify() {
+            const browser = await chromium.launch();
+            try {
+              for (const width of [390, 1280]) {
+                const page = await browser.newPage({viewport: {width, height: 900}, reducedMotion: 'reduce'});
+                await page.addInitScript(lang => localStorage.setItem('piqset-lang', lang), width === 390 ? 'sr' : 'en');
+                for (const [app, [demo, login]] of Object.entries(routes)) {
+                  const path = 'http://127.0.0.1:8080/' + app + '.html';
+                  const domain = 'https://' + app.slice(3) + '.piqset.com';
+                  await page.goto(path);
+                  const row = page.locator('.phero a[data-i]').filter({hasText: /demo|Open the app|Otvori aplikaciju|pricing|cene/});
+                  assert.deepEqual(await row.allTextContents(), labels[width === 390 ? 'sr' : 'en']);
+                  assert.deepEqual(await row.evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))), [domain + demo, domain + login, '#cene']);
+                  const prices = page.locator('#cene');
+                  assert.equal(await prices.count(), 1);
+                  assert.ok(await prices.locator('.pnum').count() > 0);
+                  const pricingLinks = await page.locator('a[data-i="seeprice"], a[data-i="navp"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+                  assert.ok(pricingLinks.length >= 2 && pricingLinks.every(href => href === '#cene'));
+                  await row.last().click();
+                  assert.equal(page.url(), path + '#cene');
+                  await prices.locator('h2').waitFor({state:'visible'});
+                  await page.waitForFunction(() => {
+                    const top = document.querySelector('#cene h2').getBoundingClientRect().top;
+                    return top >= 0 && top < innerHeight;
+                  });
+                  console.log('Verified', app, width, 'px, same-page pricing scroll');
+                }
+                await page.close();
+              }
+            } finally {
+              await browser.close();
+            }
+          }
+          verify().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
+          python3 -m http.server 8080 --bind 127.0.0.1 > "$RUNNER_TEMP/piq-site.log" 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:8080
+          node "$RUNNER_TEMP/links.cjs"
