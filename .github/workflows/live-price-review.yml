@@ -1,0 +1,16 @@
+name: Check live price links on piqset.com
+on:
+  push:
+    branches: [check/live-price-links]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect each live app page
+        run: |
+          for app in piqbite piqbill piqbook piqmatch piqstart piqdone; do
+            f="/tmp/$app.html"
+            curl -fsSL --max-time 10 "https://piqset.com/$app.html?pricing_check=$GITHUB_RUN_ID" -o "$f" || { echo "$app unavailable"; continue; }
+            python3 -c 'import sys,re; s=open(sys.argv[1]).read(); print(sys.argv[2], "anchors",s.count("href=\"#cene\""),"targets",s.count("id=\"cene\""),"main button",re.findall(r"href=\"([^\"]+)\" data-i=\"seeprice\"",s))' "$f" "$app"
+          done
